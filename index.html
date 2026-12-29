@@ -22,8 +22,11 @@
 #wycena{background:#232322;color:white}#wycena p{color:#cecdc8;max-width:400px}label{display:block;font-size:15px}textarea{width:100%;margin:12px 0;padding:20px;font:inherit;background:#30302f;color:white;border:1px solid #797975;resize:vertical;min-height:220px}output{font-size:14px}footer{font-size:14px;flex-wrap:wrap}
 @media(max-width:760px){header{padding:16px 5%}.brand{gap:9px;font-size:15px}.mark{width:38px;line-height:38px;font-size:21px}nav{gap:12px;font-size:13px}.hero,.block{grid-template-columns:1fr}.intro{padding:52px 6vw}h1{font-size:12vw;margin:28px 0 20px}.intro .btn{margin-top:28px}.scene{min-height:95vw}.lamp:before{left:-3vw;width:6vw}.block{padding:56px 6vw;gap:22px}summary{gap:13px}details p{padding-left:0}.row{align-items:start;flex-direction:column}footer{flex-direction:column;align-items:start}nav a:first-child{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.phone{font-weight:700;white-space:nowrap}nav{align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:12px 26px}.contact{display:grid;justify-items:start;gap:8px;margin:26px 0;font-style:normal}.contact .phone{font-size:clamp(23px,2.4vw,36px)}.contact a:hover{text-decoration:underline}.contact a{overflow-wrap:anywhere;max-width:100%}#wycena>div{min-width:0}#wycena .row{justify-content:start;flex-flow:row wrap;align-items:center}#copy{background:transparent;color:white;border:1px solid #999;padding:17px 20px}#copy:hover{background:#444}output{display:block;margin-top:12px}
+@media(max-width:760px){header{flex-wrap:wrap}nav{width:100%;justify-content:space-between;font-size:15px}nav a:first-child{display:inline}nav a[href^="mailto"]{display:none}.contact{font-size:16px}}
+@media(max-width:420px){nav a:first-child{display:none}#wycena .btn{width:100%}}
 </style>
-<header id="start"><a class="brand" href="#start"><span class="mark" aria-hidden="true">JM</span>Jeremi Mielczarek</a><nav><a href="#uslugi">Usługi</a><a href="#wycena">Wycena ↘</a></nav></header>
+<header id="start"><a class="brand" href="#start"><span class="mark" aria-hidden="true">JM</span>Jeremi Mielczarek</a><nav><a href="#uslugi">Usługi</a><a href="#wycena">Wycena ↘</a><a class="phone" href="tel:+48504532409">+48 504 532 409</a><a href="mailto:jeremimielczarek@gmail.com">E-mail ↗</a></nav></header>
 <main>
 <section class="hero"><div class="intro"><div class="label">Malbork · Pomorskie</div><h1>Wykończenia<br><em>wnętrz</em></h1><p>Układam posadzki i okładziny ścienne, kładę tapety i wykonuję prace murarskie.</p><a class="btn" href="#uslugi">Poznaj zakres prac <span>↓</span></a></div>
 <div class="scene" role="img" aria-label="Ilustracja łazienki z okrągłym lustrem i jasną okładziną ścienną"><div class="mirror"></div><div class="lamp"></div><div class="cabinet"></div><div class="tap"></div><div class="sink"></div><small>Wizualizacja wnętrza</small></div></section>
@@ -33,17 +36,24 @@
 <details><summary><small>03</small>Tapetowanie</summary><p>Podaj szerokość i wysokość ścian. Jeśli tapeta ma powtarzalny wzór, dołącz zdjęcie etykiety z rolki. Ułatwi to obliczenie ilości materiału.</p></details>
 <details><summary><small>04</small>Prace murarskie</summary><p>Opisz, co chcesz wymurować i z jakiego materiału. Przydadzą się wymiary, zdjęcie miejsca prac lub rzut pomieszczenia.</p></details>
 </div></section>
-<section class="block" id="wycena"><div><div class="label">Wycena</div><h2>Co planujesz<br><em>wykończyć?</em></h2><p>Uzupełnij i skopiuj opis zlecenia. Do wiadomości warto dołączyć kilka zdjęć pomieszczenia.</p></div>
-<div><label for="opis">Opis zlecenia do skopiowania</label><textarea rows="7" id="opis">Dzień dobry, proszę o wycenę prac.
+<section class="block" id="wycena"><div><div class="label">Kontakt i wycena</div><h2>Co planujesz<br><em>wykończyć?</em></h2><p>Zadzwoń lub napisz do mnie. Do wyceny przydadzą się wymiary i zdjęcia pomieszczenia.</p><address class="contact"><a class="phone" href="tel:+48504532409">+48 504 532 409</a><a href="mailto:jeremimielczarek@gmail.com">jeremimielczarek@gmail.com</a></address></div>
+<div><label for="opis">Opis zlecenia</label><textarea rows="7" id="opis">Dzień dobry, proszę o wycenę prac.
 Miejscowość –
 Zakres prac –
 Powierzchnia lub wymiary –
 Stan pomieszczenia –
 Wybrane materiały –
-Preferowany termin – </textarea><div class="row"><button class="btn" id="copy">Kopiuj opis <span>↗</span></button><output id="result" aria-live="polite">Treść pozostaje na Twoim urządzeniu.</output></div></div></section>
+Preferowany termin – </textarea><div class="row"><a class="btn" id="mail" href="mailto:jeremimielczarek@gmail.com">Otwórz e-mail <span>↗</span></a><button class="btn" id="copy">Kopiuj opis</button></div><output id="result" aria-live="polite">Wiadomość otworzy się w Twojej aplikacji pocztowej. Przed wysłaniem możesz dodać zdjęcia.</output></div></section>
 </main><footer><strong>Jeremi Mielczarek · Malbork</strong><span>NIP 5792291345</span><a href="#start">Na górę ↑</a></footer>
 <script>
 const field=document.querySelector('#opis'),statusText=document.querySelector('#result');
+const mail=document.querySelector('#mail');
+function prepareEmail(){
+  mail.href='mailto:jeremimielczarek@gmail.com?subject='+encodeURIComponent('Zapytanie o wycenę prac')+'&body='+encodeURIComponent(field.value.replace(/\r?\n/g,'\r\n'));
+}
+field.addEventListener('input',prepareEmail);
+mail.addEventListener('click',prepareEmail);
+prepareEmail();
 document.querySelector('#copy').onclick=async()=>{
 let ok=false;
 try{await navigator.clipboard.writeText(field.value);ok=true}
